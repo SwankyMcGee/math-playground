@@ -159,13 +159,22 @@ p { margin: .45rem 0; }
   text-align: center;
 }
 
-.foot-scene { display: block; padding-top: .4rem; }
-.foot-scene svg {
+.foot-scene {
+  position: relative;
   display: block;
   width: min(100%, 1080px);
-  height: auto;
-  max-height: 190px;
+  aspect-ratio: 1100 / 160;
   margin: 0 auto;
+  padding-top: .4rem;
+  /* One generated panorama per palette, painted from --foot-img so it
+     tracks the theme switch. The twinkles stay inline SVG on top. */
+  background: var(--foot-img) center / cover no-repeat;
+}
+.foot-scene svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 .foot-phrase { margin: .3rem 0 0; font-size: .95rem; font-weight: 700; color: var(--text); }
 .foot-phrase a { color: var(--accent); }
@@ -380,7 +389,15 @@ p { margin: .45rem 0; }
   background: color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
-.hero-art svg { position: relative; width: 92%; height: auto; }
+/* The shed itself is a generated WebP per palette (--hero-img, set in
+   the theme blocks below); the tinted disc behind stays pure CSS so
+   the art still reads as a badge. */
+.hero-art::after {
+  content: '';
+  position: absolute;
+  inset: 4%;
+  background: var(--hero-img) center / contain no-repeat;
+}
 
 .hero-kicker {
   display: inline-block;
@@ -1148,6 +1165,9 @@ html[data-theme="calm"] {
   --hold-bg: #fdf3dd;
   --hold-text: #7a5c1e;
   --hold-border: #eeddb3;
+
+  --hero-img: url("img/heroes/calm.webp");
+  --foot-img: url("img/footers/calm.jpg");
 }
 
 html[data-theme="lavender"] {
@@ -1162,6 +1182,9 @@ html[data-theme="lavender"] {
   --hold-bg: #fdf3dd;
   --hold-text: #7a5c1e;
   --hold-border: #eeddb3;
+
+  --hero-img: url("img/heroes/lavender.webp");
+  --foot-img: url("img/footers/lavender.jpg");
 }
 
 html[data-theme="mint"] {
@@ -1176,6 +1199,9 @@ html[data-theme="mint"] {
   --hold-bg: #fdf3dd;
   --hold-text: #7a5c1e;
   --hold-border: #eeddb3;
+
+  --hero-img: url("img/heroes/mint.webp");
+  --foot-img: url("img/footers/mint.jpg");
 }
 
 html[data-theme="peach"] {
@@ -1190,6 +1216,9 @@ html[data-theme="peach"] {
   --hold-bg: #fdf3dd;
   --hold-text: #7a5c1e;
   --hold-border: #eeddb3;
+
+  --hero-img: url("img/heroes/peach.webp");
+  --foot-img: url("img/footers/peach.jpg");
 }
 
 html[data-theme="rose"] {
@@ -1204,6 +1233,9 @@ html[data-theme="rose"] {
   --hold-bg: #fdf3dd;
   --hold-text: #7a5c1e;
   --hold-border: #eeddb3;
+
+  --hero-img: url("img/heroes/rose.webp");
+  --foot-img: url("img/footers/rose.jpg");
 }
 
 html[data-theme="ocean"] {
@@ -1218,6 +1250,9 @@ html[data-theme="ocean"] {
   --hold-bg: #fdf3dd;
   --hold-text: #7a5c1e;
   --hold-border: #eeddb3;
+
+  --hero-img: url("img/heroes/ocean.webp");
+  --foot-img: url("img/footers/ocean.jpg");
 }
 
 html[data-theme="low"] {
@@ -1232,6 +1267,9 @@ html[data-theme="low"] {
   --hold-bg: #f4efe3;
   --hold-text: #8a8172;
   --hold-border: #e8e0cf;
+
+  --hero-img: url("img/heroes/low.webp");
+  --foot-img: url("img/footers/low.jpg");
 }
 
 html[data-theme="high"] {
@@ -1246,6 +1284,9 @@ html[data-theme="high"] {
   --hold-bg: #2a2105;
   --hold-text: #ffe066;
   --hold-border: #ffe066;
+
+  --hero-img: url("img/heroes/high.webp");
+  --foot-img: url("img/footers/high.jpg");
 }
 
 html[data-theme="dark"] {
@@ -1260,6 +1301,9 @@ html[data-theme="dark"] {
   --hold-bg: #3a3320;
   --hold-text: #f0dca6;
   --hold-border: #5c5030;
+
+  --hero-img: url("img/heroes/dark.webp");
+  --foot-img: url("img/footers/dark.jpg");
 }
 
 html[data-theme="midnight"] {
@@ -1274,6 +1318,9 @@ html[data-theme="midnight"] {
   --hold-bg: #1c2745;
   --hold-text: #a9c6f5;
   --hold-border: #3d5585;
+
+  --hero-img: url("img/heroes/midnight.webp");
+  --foot-img: url("img/footers/midnight.jpg");
 }
 
 html[data-theme="warm"] {
@@ -1288,6 +1335,9 @@ html[data-theme="warm"] {
   --hold-bg: #3a3020;
   --hold-text: #f0dca6;
   --hold-border: #5c4c2e;
+
+  --hero-img: url("img/heroes/warm.webp");
+  --foot-img: url("img/footers/warm.jpg");
 }
 
 /* ---------- Reduced motion ---------- */
